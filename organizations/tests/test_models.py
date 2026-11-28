@@ -95,7 +95,14 @@ def test_email_domain_uniqueness() -> None:
 
 
 def test_validate_domain_valid_domains() -> None:
-    valid_domains = ["uwaterloo.ca", "mail.utoronto.ca", "sub-domain.example.org", "a.b.c.ca"]
+    valid_domains = [
+        "uwaterloo.ca",
+        "mail.utoronto.ca",
+        "sub-domain.example.org",
+        "a.b.c.ca",
+        "123.ca",
+        "domain-with-dash.ca",
+    ]
     for domain in valid_domains:
         validate_domain(domain)
 
@@ -130,6 +137,14 @@ def test_email_domain_clean_validation() -> None:
 
     with pytest.raises(ValidationError):
         domain.full_clean()
+
+
+@pytest.mark.django_db
+def test_email_domain_clean_strips_and_lowercases() -> None:
+    org = Organization.objects.create(code="sfu", name="Simon Fraser University", province="BC")
+    domain = EmailDomain(organization=org, domain="  SFU.CA  ")
+    domain.clean()
+    assert domain.domain == "sfu.ca"
 
 
 @pytest.mark.django_db
