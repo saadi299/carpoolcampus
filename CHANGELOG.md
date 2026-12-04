@@ -2,6 +2,10 @@
 
 All notable changes to this project. Newest first.
 
+## 2026-12
+
+- 2026-12-04 · test(core): add unit test for health view function
+
 ## 2026-11
 
 - 2026-11-28 · refactor(core): small code improvement
