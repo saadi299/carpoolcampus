@@ -319,6 +319,23 @@ def test_campus_clean_normalizes_and_formats_various_valid_postal_codes() -> Non
 
 
 @pytest.mark.django_db
+def test_campus_clean_strips_whitespace_around_valid_postal() -> None:
+    org = Organization.objects.create(
+        code="uwaterloo", name="University of Waterloo", province="ON"
+    )
+    campus = Campus(
+        organization=org,
+        name="Whitespace Campus",
+        address="123 Test St",
+        postal_code="  n2l 3g1  ",
+        lat=Decimal("43.472300"),
+        lng=Decimal("-80.544900"),
+    )
+    campus.clean()
+    assert campus.postal_code == "N2L 3G1"
+
+
+@pytest.mark.django_db
 def test_campus_clean_raises_validation_error_on_invalid_formats() -> None:
     org = Organization.objects.create(
         code="uwaterloo", name="University of Waterloo", province="ON"
