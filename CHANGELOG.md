@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-06 · test(organizations): add model clean tests for campus postal codes
 - 2026-12-04 · test(core): add unit test for health view function
 
 ## 2026-11
