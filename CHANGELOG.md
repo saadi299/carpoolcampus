@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(carpools): add carpool request model (ROADMAP 6.1)
 - 2026-12-14 · feat(matching): add my matches page (ROADMAP 5.7)
 - 2026-12-14 · feat(matching): score and rank matches (ROADMAP 5.6)
 - 2026-12-14 · feat(matching): select match candidates (ROADMAP 5.5)

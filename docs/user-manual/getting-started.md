@@ -73,5 +73,6 @@ are fictional.
 - [Who can you be matched with?](features/match_candidates.md)
 - [Match score](features/match_score.md)
 - [Your matches](features/matches_page.md)
+- [Carpool requests (admins)](features/carpool_request_model.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
