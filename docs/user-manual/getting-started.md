@@ -8,6 +8,7 @@ your own university or organization.
 - Visit the home page and read how CarpoolCampus works.
 - Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
 - Sign up with your organization email.
+- Add your timetable and see your matches.
 
 More features arrive regularly. See [the roadmap](../ROADMAP.md) for what is
 coming next, and the [feature guides](features/) for step-by-step instructions.
@@ -71,5 +72,6 @@ are fictional.
 - [Shared commute days](features/shared_days.md)
 - [Who can you be matched with?](features/match_candidates.md)
 - [Match score](features/match_score.md)
+- [Your matches](features/matches_page.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
