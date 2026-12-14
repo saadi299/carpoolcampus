@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "core",
     "organizations",
     "accounts",
+    "timetables",
 ]
 
 MIDDLEWARE = [
