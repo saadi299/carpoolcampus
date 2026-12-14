@@ -58,3 +58,40 @@ class CarpoolRequest(models.Model):
         return cls.objects.filter(
             Q(sender=a, receiver=b) | Q(sender=b, receiver=a), status=cls.PENDING
         )
+
+
+class Carpool(models.Model):
+    """A driver and the riders who share their car to one campus."""
+
+    campus = models.ForeignKey(
+        "organizations.Campus", on_delete=models.CASCADE, related_name="carpools"
+    )
+    driver = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="driven_carpools"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.driver.first_name}'s carpool to {self.campus.name}"
+
+
+class CarpoolMember(models.Model):
+    """A rider in a carpool."""
+
+    carpool = models.ForeignKey(Carpool, on_delete=models.CASCADE, related_name="members")
+    profile = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="carpool_memberships"
+    )
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["joined_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["carpool", "profile"], name="unique_carpool_member")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.profile} in {self.carpool}"
