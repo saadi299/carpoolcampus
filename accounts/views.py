@@ -12,6 +12,7 @@ from accounts.forms import ProfileForm, SignUpForm
 from accounts.models import MemberProfile
 from accounts.permissions import profile_required
 from accounts.verification import profile_for_token, send_verification_email
+from matching.geo import update_home_location
 
 
 def signup(request: HttpRequest) -> HttpResponse:
@@ -78,7 +79,10 @@ def profile_edit(request: HttpRequest) -> HttpResponse:
     member = request.member
     form = ProfileForm(request.POST or None, instance=member)
     if request.method == "POST" and form.is_valid():
-        form.save()
+        postal_changed = "home_postal_code" in form.changed_data
+        member = form.save()
+        if postal_changed:
+            update_home_location(member)
         messages.success(request, "Your profile was saved.")
         return redirect("accounts:profile")
     return render(request, "accounts/profile_edit.html", {"form": form, "member": member})
