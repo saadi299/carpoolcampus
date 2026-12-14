@@ -53,6 +53,7 @@ are fictional.
 - [Campus Management](features/campus_model.md)
 - [Seeded Canadian Universities](features/seed_canadian_universities.md)
 - [Supported organizations](features/supported_organizations.md)
+- [Organization detail page](features/organization_detail.md)
 - [Sign up](features/signup.md)
 - [Log in and log out](features/login_logout.md)
 - [Confirm your email](features/email_verification.md)

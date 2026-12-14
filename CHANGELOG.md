@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(organizations): add organization detail page (ROADMAP 2.6)
 - 2026-12-14 · feat(carpools): add my carpools page (ROADMAP 6.6)
 - 2026-12-14 · feat(carpools): create carpool groups on accept (ROADMAP 6.5)
 - 2026-12-14 · feat(carpools): accept, decline or cancel requests (ROADMAP 6.4)
