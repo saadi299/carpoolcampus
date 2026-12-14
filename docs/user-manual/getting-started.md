@@ -33,6 +33,9 @@ coming next, and the [feature guides](features/) for step-by-step instructions.
 | Who | Username | Password | Where |
 |---|---|---|---|
 | Site admin | `admin` | `carpool-admin-demo` | http://127.0.0.1:8000/admin |
+| Demo student (Ontario Tech) | `demo.student1@ontariotechu.net` | `carpool-demo` | http://127.0.0.1:8000/accounts/login/ |
+| Demo student (UofT) | `demo.student1@mail.utoronto.ca` | `carpool-demo` | same |
+| Any demo student | `demo.student<N>@<domain>` (N = 1–27) | `carpool-demo` | same |
 
 Demo accounts only exist on your own computer after running `seed`. Demo people
 are fictional.
@@ -53,5 +56,6 @@ are fictional.
 - [Confirm your email](features/email_verification.md)
 - [Your profile](features/profile_page.md)
 - [Edit your profile](features/profile_edit.md)
+- [Demo members](features/demo_members.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
