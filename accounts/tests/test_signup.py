@@ -14,6 +14,7 @@ def test_signup_joins_organization_by_domain(client):
     org = make_org("uoft", campuses=2)
     response = client.post(reverse(URL), {**GOOD, "email": "Priya@UofT.ca"})
     assert response.status_code == 302
+    assert response.url == reverse("accounts:profile")
     profile = MemberProfile.objects.get(user__username="priya@uoft.ca")
     assert profile.organization == org
     assert profile.campus.organization == org
