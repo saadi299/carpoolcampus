@@ -22,6 +22,7 @@
         </button>
       </div>
       <div id="mobile-menu" class="hidden sm:flex flex-col sm:flex-row items-start sm:items-center gap-4 text-sm mt-3 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <a href="{% url 'organizations:list' %}" class="text-slate-600 hover:text-emerald-700 transition-colors">Organizations</a>
         <a href="{% url 'core:about' %}" class="text-slate-600 hover:text-emerald-700 transition-colors">About</a>
         {% block nav %}{% endblock %}
         {% if user.is_authenticated %}
