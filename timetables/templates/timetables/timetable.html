@@ -8,7 +8,7 @@
     <h1 class="text-2xl font-bold text-slate-900">My timetable</h1>
     <p class="text-sm text-slate-600">Your weekly classes decide who you are matched with.</p>
   </div>
-  {% block timetable_actions %}{% endblock %}
+  <a href="{% url 'timetables:add' %}" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Add a class</a>
 </header>
 
 {% if has_classes %}
@@ -31,6 +31,7 @@
   <div class="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center" data-testid="timetable-empty">
     <p class="font-medium text-slate-900">No classes yet</p>
     <p class="mt-1 text-sm text-slate-600">Add your weekly classes so we can find people with the same schedule.</p>
+    <a href="{% url 'timetables:add' %}" class="mt-4 inline-block underline text-emerald-700">Add your first class</a>
   </div>
 {% endif %}
 {% endblock %}

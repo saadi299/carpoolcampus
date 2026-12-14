@@ -1,9 +1,11 @@
 """Pages for managing your own weekly timetable."""
 
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 from accounts.permissions import profile_required
+from timetables.forms import ClassBlockForm
 from timetables.models import ClassBlock
 
 
@@ -27,3 +29,13 @@ def timetable(request: HttpRequest) -> HttpResponse:
         "timetables/timetable.html",
         {"days": group_by_weekday(blocks), "has_classes": bool(blocks)},
     )
+
+
+@profile_required
+def add_class(request: HttpRequest) -> HttpResponse:
+    form = ClassBlockForm(request.POST or None, member=request.member)
+    if request.method == "POST" and form.is_valid():
+        block = form.save()
+        messages.success(request, f"Added {block.course_code} on {block.get_weekday_display()}.")
+        return redirect("timetables:timetable")
+    return render(request, "timetables/class_form.html", {"form": form, "title": "Add a class"})
