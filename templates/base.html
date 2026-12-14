@@ -26,7 +26,10 @@
         <a href="{% url 'core:about' %}" class="text-slate-600 hover:text-emerald-700 transition-colors">About</a>
         {% block nav %}{% endblock %}
         {% if user.is_authenticated %}
-          {% if user.profile %}<a href="{% url 'accounts:profile' %}" class="text-slate-600 hover:text-emerald-700">My profile</a>{% endif %}
+          {% if user.profile %}
+            <a href="{% url 'timetables:timetable' %}" class="text-slate-600 hover:text-emerald-700">My timetable</a>
+            <a href="{% url 'accounts:profile' %}" class="text-slate-600 hover:text-emerald-700">My profile</a>
+          {% endif %}
           <span class="text-slate-500">{{ user.get_username }}</span>
           <form method="post" action="{% url 'accounts:logout' %}">
             {% csrf_token %}
