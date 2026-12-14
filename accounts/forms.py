@@ -1,0 +1,54 @@
+"""Forms for joining and managing a CarpoolCampus account."""
+
+from django import forms
+from django.contrib.auth import get_user_model, password_validation
+from django.urls import reverse
+from django.utils.html import format_html
+
+from organizations.services import organization_for_email
+
+INPUT = "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+
+
+class SignUpForm(forms.Form):
+    """Sign up with an organization email; the domain decides the organization."""
+
+    first_name = forms.CharField(max_length=150, widget=forms.TextInput(attrs={"class": INPUT}))
+    email = forms.EmailField(widget=forms.EmailInput(attrs={"class": INPUT}))
+    password1 = forms.CharField(
+        label="Password", strip=False, widget=forms.PasswordInput(attrs={"class": INPUT})
+    )
+    password2 = forms.CharField(
+        label="Confirm password", strip=False, widget=forms.PasswordInput(attrs={"class": INPUT})
+    )
+
+    def clean_email(self) -> str:
+        email = self.cleaned_data["email"].strip().lower()
+        organization = organization_for_email(email)
+        if organization is None:
+            raise forms.ValidationError(
+                format_html(
+                    'This email domain is not supported yet. See the <a class="underline" '
+                    'href="{}">supported organizations</a>.',
+                    reverse("organizations:list"),
+                )
+            )
+        if get_user_model().objects.filter(username__iexact=email).exists():
+            raise forms.ValidationError("An account with this email already exists.")
+        self.organization = organization
+        return email
+
+    def clean(self):
+        cleaned = super().clean()
+        p1, p2 = cleaned.get("password1"), cleaned.get("password2")
+        if p1 and p2 and p1 != p2:
+            self.add_error("password2", "The two passwords do not match.")
+        elif p1:
+            user = get_user_model()(
+                username=cleaned.get("email", ""), first_name=cleaned.get("first_name", "")
+            )
+            try:
+                password_validation.validate_password(p1, user)
+            except forms.ValidationError as exc:
+                self.add_error("password1", exc)
+        return cleaned
