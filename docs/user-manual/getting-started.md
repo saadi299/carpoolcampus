@@ -59,5 +59,6 @@ are fictional.
 - [Demo members](features/demo_members.md)
 - [Your organization is private](features/organization_isolation.md)
 - [Class blocks](features/class_blocks.md)
+- [My timetable](features/timetable_page.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)

@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 19 of 80 items complete.**
+**Progress: 20 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -42,7 +42,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 ## Phase 4: Timetables
 
 - ✅ **4.1** Class block model
-- ⬜ **4.2** My timetable page
+- ✅ **4.2** My timetable page
 - ⬜ **4.3** Add a class
 - ⬜ **4.4** Edit and delete a class
 - ⬜ **4.5** Weekly timetable grid
