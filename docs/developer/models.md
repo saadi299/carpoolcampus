@@ -12,6 +12,7 @@ this page.
 | accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
 | timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |
+| carpools | CarpoolRequest | A member asking another to carpool, with status | 6.1 |
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.
