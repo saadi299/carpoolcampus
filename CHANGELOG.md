@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(accounts): add sign up with organization email (ROADMAP 3.2)
 - 2026-12-14 · feat(accounts): add member profile model (ROADMAP 3.1)
 - 2026-12-14 · feat(organizations): add supported organizations page (ROADMAP 2.5)
 - 2026-12-06 · test(organizations): add model clean tests for campus postal codes
