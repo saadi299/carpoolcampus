@@ -64,5 +64,6 @@ are fictional.
 - [Edit or delete a class](features/edit_delete_class.md)
 - [Overlapping classes](features/class_overlap.md)
 - [Demo timetables](features/demo_timetables.md)
+- [Your commute](features/commute_times.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)

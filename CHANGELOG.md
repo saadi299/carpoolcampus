@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(timetables): add daily commute times (ROADMAP 4.8)
 - 2026-12-14 · feat(timetables): seed realistic demo timetables (ROADMAP 4.7)
 - 2026-12-14 · feat(timetables): prevent overlapping classes (ROADMAP 4.6)
 - 2026-12-14 · feat(timetables): edit and delete classes (ROADMAP 4.4)

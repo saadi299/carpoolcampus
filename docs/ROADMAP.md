@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 24 of 80 items complete.**
+**Progress: 25 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -48,7 +48,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ⬜ **4.5** Weekly timetable grid
 - ✅ **4.6** Prevent overlapping classes
 - ✅ **4.7** Seed realistic timetables
-- ⬜ **4.8** Daily commute times
+- ✅ **4.8** Daily commute times
 - ⬜ **4.9** Copy a day's classes
 - ⬜ **4.10** Import timetable from CSV
 
