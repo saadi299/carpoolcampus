@@ -66,5 +66,6 @@ are fictional.
 - [Demo timetables](features/demo_timetables.md)
 - [Your commute](features/commute_times.md)
 - [Your approximate home location](features/home_location.md)
+- [How distance is measured](features/distance.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
