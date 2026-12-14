@@ -2,6 +2,7 @@
 
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
+from django.contrib.auth.forms import AuthenticationForm
 from django.urls import reverse
 from django.utils.html import format_html
 
@@ -52,3 +53,16 @@ class SignUpForm(forms.Form):
             except forms.ValidationError as exc:
                 self.add_error("password1", exc)
         return cleaned
+
+
+class EmailLoginForm(AuthenticationForm):
+    """Log in with your email address (stored lower-case as the username)."""
+
+    def __init__(self, request=None, *args, **kwargs):
+        super().__init__(request, *args, **kwargs)
+        self.fields["username"].label = "Email"
+        self.fields["username"].widget.attrs.update({"class": INPUT, "autocomplete": "email"})
+        self.fields["password"].widget.attrs.update({"class": INPUT})
+
+    def clean_username(self) -> str:
+        return self.cleaned_data["username"].strip().lower()
