@@ -6,4 +6,5 @@ app_name = "organizations"
 
 urlpatterns = [
     path("", views.organization_list, name="list"),
+    path("<str:code>/", views.organization_detail, name="detail"),
 ]
