@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(matching): score and rank matches (ROADMAP 5.6)
 - 2026-12-14 · feat(matching): select match candidates (ROADMAP 5.5)
 - 2026-12-14 · feat(matching): find shared commute days (ROADMAP 5.4)
 - 2026-12-14 · feat(matching): seed demo home locations (ROADMAP 5.3)
