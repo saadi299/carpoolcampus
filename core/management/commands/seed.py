@@ -19,6 +19,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from accounts.demo import seed_demo_members
 from organizations.models import Campus, EmailDomain, Organization
+from timetables.demo import seed_demo_timetables
 
 DEMO_ADMIN_USERNAME = "admin"
 DEMO_ADMIN_PASSWORD = "carpool-admin-demo"  # noqa: S105 - development-only demo account
@@ -112,6 +113,7 @@ SEED_STEPS = [
     ("Demo admin account", seed_admin),
     ("Canadian universities, domains, and campuses", seed_canadian_universities),
     ("Fictional demo members", seed_demo_members),
+    ("Demo timetables", seed_demo_timetables),
 ]
 
 
