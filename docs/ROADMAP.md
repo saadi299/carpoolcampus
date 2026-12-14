@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 37 of 80 items complete.**
+**Progress: 38 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -74,7 +74,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **6.3** Requests inbox
 - ✅ **6.4** Accept, decline or cancel requests
 - ✅ **6.5** Carpool groups
-- ⬜ **6.6** My carpools page
+- ✅ **6.6** My carpools page
 - ⬜ **6.7** Seats and capacity
 - ⬜ **6.8** Leave or remove from a carpool
 - ⬜ **6.9** Share contact details after acceptance
