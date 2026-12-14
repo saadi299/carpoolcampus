@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 25 of 80 items complete.**
+**Progress: 26 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -54,7 +54,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
 ## Phase 5: Matching
 
-- ⬜ **5.1** Home location from postal code
+- ✅ **5.1** Home location from postal code
 - ⬜ **5.2** Distance between members
 - ⬜ **5.3** Demo home locations
 - ⬜ **5.4** Shared commute days
