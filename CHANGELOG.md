@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(accounts): add member profile page (ROADMAP 3.5)
 - 2026-12-14 · feat(accounts): add email verification (ROADMAP 3.4)
 - 2026-12-14 · feat(accounts): add email login and logout (ROADMAP 3.3)
 - 2026-12-14 · feat(accounts): add sign up with organization email (ROADMAP 3.2)
