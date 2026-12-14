@@ -28,6 +28,12 @@
         <p class="mt-2 text-sm text-slate-700">
           {% if m.shared_days %}Shared days: {{ m.shared_day_names|join:", " }}{% else %}No shared days yet; nearby only.{% endif %}
         </p>
+        <form method="post" action="{% url 'carpools:send_request' m.profile.pk %}" class="mt-3 flex flex-wrap gap-2">
+          {% csrf_token %}
+          <label class="sr-only" for="msg-{{ m.profile.pk }}">Message to {{ m.profile.first_name }}</label>
+          <input id="msg-{{ m.profile.pk }}" name="message" maxlength="300" placeholder="Optional message" class="flex-1 min-w-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm">
+          <button type="submit" class="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">Ask to carpool</button>
+        </form>
       </li>
     {% endfor %}
   </ul>
