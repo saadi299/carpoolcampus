@@ -10,6 +10,7 @@ this page.
 | organizations | EmailDomain | Email domain associated with an organization for member domain matching | 2.2 |
 | organizations | Campus | Physical campus or location with coordinates and postal code validation | 2.3 |
 | accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
+| timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.

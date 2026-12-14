@@ -58,5 +58,6 @@ are fictional.
 - [Edit your profile](features/profile_edit.md)
 - [Demo members](features/demo_members.md)
 - [Your organization is private](features/organization_isolation.md)
+- [Class blocks](features/class_blocks.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
