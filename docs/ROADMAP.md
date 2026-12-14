@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 17 of 80 items complete.**
+**Progress: 18 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -36,7 +36,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **3.6** Edit profile
 - ⬜ **3.7** Password reset
 - ✅ **3.8** Seed fake demo members
-- ⬜ **3.9** Organization isolation helpers
+- ✅ **3.9** Organization isolation helpers
 - ⬜ **3.10** Delete my account
 
 ## Phase 4: Timetables

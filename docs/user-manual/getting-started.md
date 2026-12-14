@@ -57,5 +57,6 @@ are fictional.
 - [Your profile](features/profile_page.md)
 - [Edit your profile](features/profile_edit.md)
 - [Demo members](features/demo_members.md)
+- [Your organization is private](features/organization_isolation.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)

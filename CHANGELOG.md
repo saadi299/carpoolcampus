@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · refactor(accounts): add organization isolation helpers (ROADMAP 3.9)
 - 2026-12-14 · feat(accounts): seed fictional demo members (ROADMAP 3.8)
 - 2026-12-14 · feat(accounts): add edit profile page (ROADMAP 3.6)
 - 2026-12-14 · feat(accounts): add member profile page (ROADMAP 3.5)
