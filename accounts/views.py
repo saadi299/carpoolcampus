@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.forms import SignUpForm
@@ -39,7 +39,7 @@ def signup(request: HttpRequest) -> HttpResponse:
             f"Welcome! You joined {form.organization.name}. "
             "Check your email to confirm your address.",
         )
-        return redirect("core:home")
+        return redirect("accounts:profile")
     return render(request, "accounts/signup.html", {"form": form})
 
 
@@ -64,3 +64,12 @@ def resend_verification(request: HttpRequest) -> HttpResponse:
         send_verification_email(request, profile)
         messages.success(request, f"We sent a new confirmation link to {request.user.email}.")
     return redirect("core:home")
+
+
+@login_required
+def profile(request: HttpRequest) -> HttpResponse:
+    """The member's own profile. Shows only the postal area, never the full code."""
+    member = get_object_or_404(
+        MemberProfile.objects.select_related("user", "organization", "campus"), user=request.user
+    )
+    return render(request, "accounts/profile.html", {"member": member})
