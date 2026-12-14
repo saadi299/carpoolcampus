@@ -9,6 +9,7 @@ this page.
 | organizations | Organization | Educational institution or organization for member carpooling | 2.1 |
 | organizations | EmailDomain | Email domain associated with an organization for member domain matching | 2.2 |
 | organizations | Campus | Physical campus or location with coordinates and postal code validation | 2.3 |
+| accounts | MemberProfile | Member's organization, campus, role and home postal code | 3.1 |
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.
