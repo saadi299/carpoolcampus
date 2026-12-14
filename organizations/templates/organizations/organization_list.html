@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Supported organizations · {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<header class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Supported organizations</h1>
+  <p class="mt-1 text-slate-600">Sign up with an email address from one of these organizations to join its private carpool network.</p>
+</header>
+
+{% if organizations %}
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {% for org in organizations %}
+      <li class="rounded-lg border border-slate-200 bg-white p-5" data-org="{{ org.code }}">
+        <h2 class="font-semibold text-slate-900">{{ org.name }}</h2>
+        <p class="text-sm text-slate-500">{{ org.get_province_display }} · {{ org.campus_count }} campus{{ org.campus_count|pluralize:"es" }}</p>
+        <p class="mt-3 text-sm text-slate-700">Email domains:
+          {% for d in org.email_domains.all %}<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">@{{ d.domain }}</code>{% if not forloop.last %} {% endif %}{% empty %}<span class="text-slate-500">none yet</span>{% endfor %}
+        </p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-slate-600">No organizations are available yet.</p>
+{% endif %}
+{% endblock %}
