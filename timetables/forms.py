@@ -1,0 +1,33 @@
+from django import forms
+
+from organizations.models import Campus
+from timetables.models import ClassBlock
+
+INPUT = "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+
+
+class ClassBlockForm(forms.ModelForm):
+    """Add or edit one of your classes. Campuses are limited to your organization."""
+
+    class Meta:
+        model = ClassBlock
+        fields = ["course_code", "weekday", "start_time", "end_time", "campus"]
+        labels = {"course_code": "Course code", "start_time": "Starts", "end_time": "Ends"}
+        widgets = {
+            "start_time": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+            "end_time": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+        }
+
+    def __init__(self, *args, member, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.instance.profile = member
+        self.fields["campus"].queryset = Campus.objects.filter(
+            organization=member.organization
+        ).order_by("name")
+        if not self.instance.pk and member.campus_id:
+            self.fields["campus"].initial = member.campus_id
+        for field in self.fields.values():
+            field.widget.attrs.setdefault("class", INPUT)
+
+    def clean_course_code(self) -> str:
+        return " ".join(self.cleaned_data["course_code"].split()).upper()
