@@ -28,6 +28,7 @@
         {% if user.is_authenticated %}
           {% if user.profile %}
             <a href="{% url 'matching:list' %}" class="text-slate-600 hover:text-emerald-700">Matches</a>
+            <a href="{% url 'carpools:list' %}" class="text-slate-600 hover:text-emerald-700">Carpools</a>
             <a href="{% url 'carpools:inbox' %}" class="text-slate-600 hover:text-emerald-700">Requests{% if pending_request_count %} <span class="ml-1 rounded-full bg-emerald-600 px-1.5 py-0.5 text-xs font-semibold text-white" data-testid="request-badge">{{ pending_request_count }}</span>{% endif %}</a>
             <a href="{% url 'timetables:timetable' %}" class="text-slate-600 hover:text-emerald-700">My timetable</a>
             <a href="{% url 'accounts:profile' %}" class="text-slate-600 hover:text-emerald-700">My profile</a>
