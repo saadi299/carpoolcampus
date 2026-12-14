@@ -7,6 +7,7 @@ your own university or organization.
 
 - Visit the home page and read how CarpoolCampus works.
 - Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
+- Sign up with your organization email.
 
 More features arrive regularly. See [the roadmap](../ROADMAP.md) for what is
 coming next, and the [feature guides](features/) for step-by-step instructions.
@@ -47,5 +48,6 @@ are fictional.
 - [Campus Management](features/campus_model.md)
 - [Seeded Canadian Universities](features/seed_canadian_universities.md)
 - [Supported organizations](features/supported_organizations.md)
+- [Sign up](features/signup.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
