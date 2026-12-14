@@ -2,7 +2,7 @@
 
 from django.contrib import messages
 from django.http import Http404, HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.permissions import profile_required
@@ -26,3 +26,15 @@ def send_request(request: HttpRequest, profile_id: int) -> HttpResponse:
     )
     messages.success(request, f"Request sent to {receiver.first_name}.")
     return redirect("matching:list")
+
+
+@profile_required
+def inbox(request: HttpRequest) -> HttpResponse:
+    """Requests the member received (default tab) or sent."""
+    tab = "sent" if request.GET.get("tab") == "sent" else "received"
+    member = request.member
+    if tab == "sent":
+        reqs = CarpoolRequest.objects.filter(sender=member).select_related("receiver__user")
+    else:
+        reqs = CarpoolRequest.objects.filter(receiver=member).select_related("sender__user")
+    return render(request, "carpools/inbox.html", {"tab": tab, "carpool_requests": reqs})
