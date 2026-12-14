@@ -31,6 +31,8 @@ class MemberProfile(models.Model):
     home_postal_code = models.CharField(
         max_length=7, blank=True, validators=[validate_canadian_postal_code]
     )
+    home_lat = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    home_lng = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     is_verified = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 

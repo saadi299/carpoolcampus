@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "organizations",
     "accounts",
     "timetables",
+    "matching",
 ]
 
 MIDDLEWARE = [
@@ -105,6 +106,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Site configuration
 SITE_NAME = "CarpoolCampus"
+
+# Look up approximate home locations with OpenStreetMap Nominatim.
+GEOCODING_ENABLED = env_bool("DJANGO_GEOCODING_ENABLED", default=True)
 SUPPORT_EMAIL = os.environ.get("DJANGO_SUPPORT_EMAIL", "support@example.com")
 
 # Emails are printed to the console in development. Nothing is ever sent.
