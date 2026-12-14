@@ -77,5 +77,6 @@ are fictional.
 - [Ask a match to carpool](features/send_request.md)
 - [Your carpool requests](features/requests_inbox.md)
 - [Answer a carpool request](features/respond_requests.md)
+- [Carpool groups](features/carpool_groups.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)

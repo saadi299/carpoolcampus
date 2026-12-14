@@ -13,6 +13,8 @@ this page.
 | timetables | ClassBlock | One weekly class: course, weekday, times, campus | 4.1 |
 | matching | GeocodeCache | Approximate coordinates per postal code (looked up once) | 5.1 |
 | carpools | CarpoolRequest | A member asking another to carpool, with status | 6.1 |
+| carpools | Carpool | A driver's carpool to one campus | 6.5 |
+| carpools | CarpoolMember | A rider in a carpool | 6.5 |
 
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.
