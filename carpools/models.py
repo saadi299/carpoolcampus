@@ -1,0 +1,60 @@
+"""Carpool requests between matched members."""
+
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models import Q
+
+from accounts.models import MemberProfile
+
+
+class CarpoolRequest(models.Model):
+    """One member asking another to carpool."""
+
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+    DECLINED = "declined"
+    CANCELLED = "cancelled"
+    STATUS_CHOICES = [
+        (PENDING, "Pending"),
+        (ACCEPTED, "Accepted"),
+        (DECLINED, "Declined"),
+        (CANCELLED, "Cancelled"),
+    ]
+
+    sender = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="sent_requests"
+    )
+    receiver = models.ForeignKey(
+        MemberProfile, on_delete=models.CASCADE, related_name="received_requests"
+    )
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=PENDING)
+    message = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.sender} → {self.receiver} ({self.status})"
+
+    def clean(self) -> None:
+        super().clean()
+        if not (self.sender_id and self.receiver_id):
+            return
+        if self.sender_id == self.receiver_id:
+            raise ValidationError("You cannot send a carpool request to yourself.")
+        if self.sender.organization_id != self.receiver.organization_id:
+            raise ValidationError("Carpool requests are only possible inside your organization.")
+        if (
+            self.status == self.PENDING
+            and self.pending_between(self.sender, self.receiver).exclude(pk=self.pk).exists()
+        ):
+            raise ValidationError("There is already a pending request between you two.")
+
+    @classmethod
+    def pending_between(cls, a: MemberProfile, b: MemberProfile) -> models.QuerySet:
+        """Pending requests between two members, in either direction."""
+        return cls.objects.filter(
+            Q(sender=a, receiver=b) | Q(sender=b, receiver=a), status=cls.PENDING
+        )
