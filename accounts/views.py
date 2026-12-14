@@ -8,7 +8,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from accounts.forms import SignUpForm
+from accounts.forms import ProfileForm, SignUpForm
 from accounts.models import MemberProfile
 from accounts.verification import profile_for_token, send_verification_email
 
@@ -73,3 +73,16 @@ def profile(request: HttpRequest) -> HttpResponse:
         MemberProfile.objects.select_related("user", "organization", "campus"), user=request.user
     )
     return render(request, "accounts/profile.html", {"member": member})
+
+
+@login_required
+def profile_edit(request: HttpRequest) -> HttpResponse:
+    member = get_object_or_404(
+        MemberProfile.objects.select_related("organization"), user=request.user
+    )
+    form = ProfileForm(request.POST or None, instance=member)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Your profile was saved.")
+        return redirect("accounts:profile")
+    return render(request, "accounts/profile_edit.html", {"form": form, "member": member})
