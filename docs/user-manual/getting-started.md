@@ -50,5 +50,6 @@ are fictional.
 - [Supported organizations](features/supported_organizations.md)
 - [Sign up](features/signup.md)
 - [Log in and log out](features/login_logout.md)
+- [Confirm your email](features/email_verification.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
