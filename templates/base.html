@@ -27,6 +27,8 @@
         {% block nav %}{% endblock %}
         {% if user.is_authenticated %}
           <span class="text-slate-500">{{ user.get_username }}</span>
+        {% else %}
+          <a href="{% url 'accounts:signup' %}" class="rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700">Sign up</a>
         {% endif %}
       </div>
     </nav>
