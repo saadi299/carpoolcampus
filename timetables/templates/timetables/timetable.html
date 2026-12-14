@@ -20,7 +20,10 @@
           {% for c in day.classes %}
             <li class="py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
               <span><span class="font-medium">{{ c.course_code }}</span> · {{ c.start_time|time:"H:i" }}–{{ c.end_time|time:"H:i" }} · {{ c.campus.name }}</span>
-              {% block class_actions %}{% endblock %}
+              <span class="flex gap-3 text-xs">
+                <a href="{% url 'timetables:edit' c.pk %}" class="underline text-slate-600">Edit</a>
+                <a href="{% url 'timetables:delete' c.pk %}" class="underline text-red-700">Delete</a>
+              </span>
             </li>
           {% endfor %}
         </ul>
