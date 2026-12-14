@@ -5,11 +5,12 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.forms import ProfileForm, SignUpForm
 from accounts.models import MemberProfile
+from accounts.permissions import profile_required
 from accounts.verification import profile_for_token, send_verification_email
 
 
@@ -66,20 +67,15 @@ def resend_verification(request: HttpRequest) -> HttpResponse:
     return redirect("core:home")
 
 
-@login_required
+@profile_required
 def profile(request: HttpRequest) -> HttpResponse:
     """The member's own profile. Shows only the postal area, never the full code."""
-    member = get_object_or_404(
-        MemberProfile.objects.select_related("user", "organization", "campus"), user=request.user
-    )
-    return render(request, "accounts/profile.html", {"member": member})
+    return render(request, "accounts/profile.html", {"member": request.member})
 
 
-@login_required
+@profile_required
 def profile_edit(request: HttpRequest) -> HttpResponse:
-    member = get_object_or_404(
-        MemberProfile.objects.select_related("organization"), user=request.user
-    )
+    member = request.member
     form = ProfileForm(request.POST or None, instance=member)
     if request.method == "POST" and form.is_valid():
         form.save()
