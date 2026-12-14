@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(timetables): add a class to the timetable (ROADMAP 4.3)
 - 2026-12-14 · feat(timetables): add my timetable page (ROADMAP 4.2)
 - 2026-12-14 · feat(timetables): add class block model (ROADMAP 4.1)
 - 2026-12-14 · refactor(accounts): add organization isolation helpers (ROADMAP 3.9)
