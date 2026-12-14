@@ -9,7 +9,13 @@ from django.views.decorators.http import require_POST
 
 from accounts.permissions import profile_required
 from carpools.models import CarpoolRequest
-from carpools.services import CannotAccept, accept_request
+from carpools.services import (
+    CannotAccept,
+    accept_request,
+    carpools_for,
+    shared_weekdays,
+    weekday_names,
+)
 from matching.services import candidates_for
 
 
@@ -81,3 +87,18 @@ def apply_status(carpool_request: CarpoolRequest, status: str) -> None:
     carpool_request.status = status
     carpool_request.responded_at = timezone.now()
     carpool_request.save(update_fields=["status", "responded_at"])
+
+
+@profile_required
+def my_carpools(request: HttpRequest) -> HttpResponse:
+    """Carpools the member drives or rides in."""
+    rows = [
+        {
+            "carpool": c,
+            "is_driver": c.driver_id == request.member.pk,
+            "riders": [m.profile for m in c.members.all()],
+            "days": weekday_names(shared_weekdays(c)),
+        }
+        for c in carpools_for(request.member)
+    ]
+    return render(request, "carpools/my_carpools.html", {"rows": rows})

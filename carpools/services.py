@@ -1,10 +1,13 @@
 """What happens when a carpool request is accepted."""
 
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from accounts.models import MemberProfile
 from carpools.models import Carpool, CarpoolMember, CarpoolRequest
+from matching.schedule import shared_days_from
+from timetables.services import WEEKDAY_NAMES, commute_days
 
 CAN_DRIVE = {MemberProfile.ROLE_DRIVER, MemberProfile.ROLE_BOTH}
 
@@ -33,3 +36,27 @@ def accept_request(req: CarpoolRequest) -> Carpool:
     req.responded_at = timezone.now()
     req.save(update_fields=["status", "responded_at"])
     return carpool
+
+
+def carpools_for(member: MemberProfile):
+    """Carpools the member drives or rides in, with people and classes prefetched."""
+    return (
+        Carpool.objects.filter(Q(driver=member) | Q(members__profile=member))
+        .distinct()
+        .select_related("campus", "driver__user")
+        .prefetch_related("driver__classes", "members__profile__user", "members__profile__classes")
+        .order_by("-created_at")
+    )
+
+
+def shared_weekdays(carpool: Carpool) -> list[int]:
+    """Weekdays on which every rider shares the driver's commute."""
+    driver_days = commute_days(carpool.driver.classes.all())
+    days = set(driver_days)
+    for m in carpool.members.all():
+        days &= set(shared_days_from(driver_days, commute_days(m.profile.classes.all())))
+    return sorted(days)
+
+
+def weekday_names(days: list[int]) -> list[str]:
+    return [WEEKDAY_NAMES[d] for d in days]
