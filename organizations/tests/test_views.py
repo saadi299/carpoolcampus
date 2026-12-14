@@ -13,7 +13,7 @@ def make_org(code, name, active=True, campuses=1):
         Campus.objects.create(
             organization=org,
             name=f"Campus {i}",
-            address="1 Main St",
+            address=f"{i + 1} Main St",
             postal_code="M5S 1A1",
             lat=Decimal("43.66"),
             lng=Decimal("-79.39"),
@@ -30,6 +30,16 @@ def test_list_shows_active_organizations(client):
     assert "University of Toronto" in html
     assert "@uoft.ca" in html
     assert "3 campuses" in html
+
+
+@pytest.mark.django_db
+def test_list_links_to_organization_detail(client):
+    org = make_org("uoft", "University of Toronto")
+    response = client.get(reverse("organizations:list"))
+    assert response.status_code == 200
+    html = response.content.decode()
+    detail_url = reverse("organizations:detail", kwargs={"code": org.code})
+    assert f'href="{detail_url}"' in html
 
 
 @pytest.mark.django_db
@@ -53,3 +63,38 @@ def test_list_query_count_is_constant(client, django_assert_max_num_queries):
 def test_nav_links_to_organizations(client):
     html = client.get(reverse("core:home")).content.decode()
     assert f'href="{reverse("organizations:list")}"' in html
+
+
+@pytest.mark.django_db
+def test_detail_shows_active_organization_campuses_and_domains(client):
+    org = make_org("uoft", "University of Toronto", campuses=2)
+    EmailDomain.objects.create(organization=org, domain="mail.utoronto.ca")
+
+    url = reverse("organizations:detail", kwargs={"code": "uoft"})
+    response = client.get(url)
+    assert response.status_code == 200
+    html = response.content.decode()
+
+    assert "University of Toronto" in html
+    assert "@uoft.ca" in html
+    assert "@mail.utoronto.ca" in html
+    assert "Campus 0" in html
+    assert "1 Main St" in html
+    assert "Campus 1" in html
+    assert "2 Main St" in html
+    assert "M5S 1A1" in html
+
+
+@pytest.mark.django_db
+def test_detail_unknown_code_returns_404(client):
+    url = reverse("organizations:detail", kwargs={"code": "doesnotexist"})
+    response = client.get(url)
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_detail_inactive_org_returns_404(client):
+    make_org("closed", "Closed College", active=False)
+    url = reverse("organizations:detail", kwargs={"code": "closed"})
+    response = client.get(url)
+    assert response.status_code == 404
