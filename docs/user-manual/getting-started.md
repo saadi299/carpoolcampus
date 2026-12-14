@@ -9,6 +9,7 @@ your own university or organization.
 - Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
 - Sign up with your organization email.
 - Add your timetable and see your matches.
+- Ask a match to carpool, answer requests and see your carpools.
 
 More features arrive regularly. See [the roadmap](../ROADMAP.md) for what is
 coming next, and the [feature guides](features/) for step-by-step instructions.
@@ -78,5 +79,6 @@ are fictional.
 - [Your carpool requests](features/requests_inbox.md)
 - [Answer a carpool request](features/respond_requests.md)
 - [Carpool groups](features/carpool_groups.md)
+- [My carpools](features/my_carpools.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
