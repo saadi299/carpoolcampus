@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 29 of 80 items complete.**
+**Progress: 30 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -58,7 +58,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 - ✅ **5.2** Distance between members
 - ✅ **5.3** Demo home locations
 - ✅ **5.4** Shared commute days
-- ⬜ **5.5** Match candidates
+- ✅ **5.5** Match candidates
 - ⬜ **5.6** Match score
 - ⬜ **5.7** My matches page
 - ⬜ **5.8** Filter matches

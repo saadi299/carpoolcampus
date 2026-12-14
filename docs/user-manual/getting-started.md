@@ -69,5 +69,6 @@ are fictional.
 - [How distance is measured](features/distance.md)
 - [Demo home locations](features/demo_home_locations.md)
 - [Shared commute days](features/shared_days.md)
+- [Who can you be matched with?](features/match_candidates.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
