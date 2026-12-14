@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-14 · feat(matching): add home location from postal code (ROADMAP 5.1)
 - 2026-12-14 · feat(timetables): add daily commute times (ROADMAP 4.8)
 - 2026-12-14 · feat(timetables): seed realistic demo timetables (ROADMAP 4.7)
 - 2026-12-14 · feat(timetables): prevent overlapping classes (ROADMAP 4.6)
