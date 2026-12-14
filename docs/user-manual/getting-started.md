@@ -52,5 +52,6 @@ are fictional.
 - [Log in and log out](features/login_logout.md)
 - [Confirm your email](features/email_verification.md)
 - [Your profile](features/profile_page.md)
+- [Edit your profile](features/profile_edit.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
