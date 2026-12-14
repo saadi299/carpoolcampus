@@ -68,5 +68,6 @@ are fictional.
 - [Your approximate home location](features/home_location.md)
 - [How distance is measured](features/distance.md)
 - [Demo home locations](features/demo_home_locations.md)
+- [Shared commute days](features/shared_days.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
