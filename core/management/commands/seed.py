@@ -17,6 +17,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
+from accounts.demo import seed_demo_members
 from organizations.models import Campus, EmailDomain, Organization
 
 DEMO_ADMIN_USERNAME = "admin"
@@ -110,6 +111,7 @@ def seed_canadian_universities(stdout) -> None:
 SEED_STEPS = [
     ("Demo admin account", seed_admin),
     ("Canadian universities, domains, and campuses", seed_canadian_universities),
+    ("Fictional demo members", seed_demo_members),
 ]
 
 
