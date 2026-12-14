@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.permissions import profile_required
 from carpools.models import CarpoolRequest
+from carpools.services import CannotAccept, accept_request
 from matching.services import candidates_for
 
 
@@ -63,7 +64,14 @@ def respond(request: HttpRequest, pk: int, action: str) -> HttpResponse:
         status=CarpoolRequest.PENDING,
         **{role: request.member},
     )
-    apply_status(carpool_request, status)
+    if action == "accept":
+        try:
+            accept_request(carpool_request)
+        except CannotAccept as exc:
+            messages.error(request, str(exc))
+            return redirect("carpools:inbox")
+    else:
+        apply_status(carpool_request, status)
     other = carpool_request.sender if role == "receiver" else carpool_request.receiver
     messages.success(request, text.format(name=other.first_name))
     return redirect(f"{reverse('carpools:inbox')}{'?tab=sent' if role == 'sender' else ''}")

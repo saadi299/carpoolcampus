@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from carpools.models import CarpoolRequest
+from carpools.models import Carpool, CarpoolMember, CarpoolRequest
 
 
 @admin.register(CarpoolRequest)
@@ -14,3 +14,16 @@ class CarpoolRequestAdmin(admin.ModelAdmin):
         "receiver__user",
         "receiver__organization",
     )
+
+
+class CarpoolMemberInline(admin.TabularInline):
+    model = CarpoolMember
+    extra = 0
+
+
+@admin.register(Carpool)
+class CarpoolAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "driver", "campus", "created_at")
+    list_filter = ("campus__organization",)
+    list_select_related = ("driver__user", "campus")
+    inlines = [CarpoolMemberInline]
