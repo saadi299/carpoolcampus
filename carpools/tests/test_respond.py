@@ -14,7 +14,7 @@ def scene():
     org = make_org("uoft")
     sender, receiver, outsider = (
         make_member(org, "sam"),
-        make_member(org, "rae"),
+        make_member(org, "rae", role="driver"),
         make_member(org, "oz"),
     )
     return (
