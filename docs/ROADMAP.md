@@ -3,7 +3,7 @@
 The plan for CarpoolCampus, built one small, working feature at a time.
 Each item is one pull request with code, tests, demo data and documentation.
 
-**Progress: 34 of 80 items complete.**
+**Progress: 35 of 80 items complete.**
 
 Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
@@ -71,7 +71,7 @@ Legend: ✅ done · 🔨 in this pull request · ⬜ planned · ⏭️ skipped
 
 - ✅ **6.1** Carpool request model
 - ✅ **6.2** Send a carpool request
-- ⬜ **6.3** Requests inbox
+- ✅ **6.3** Requests inbox
 - ⬜ **6.4** Accept, decline or cancel requests
 - ⬜ **6.5** Carpool groups
 - ⬜ **6.6** My carpools page
