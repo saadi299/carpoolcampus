@@ -27,6 +27,7 @@
         {% block nav %}{% endblock %}
         {% if user.is_authenticated %}
           {% if user.profile %}
+            <a href="{% url 'matching:list' %}" class="text-slate-600 hover:text-emerald-700">Matches</a>
             <a href="{% url 'timetables:timetable' %}" class="text-slate-600 hover:text-emerald-700">My timetable</a>
             <a href="{% url 'accounts:profile' %}" class="text-slate-600 hover:text-emerald-700">My profile</a>
           {% endif %}
