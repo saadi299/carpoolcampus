@@ -47,5 +47,26 @@ class ClassBlock(models.Model):
             and self.campus.organization_id != self.profile.organization_id
         ):
             errors["campus"] = "Choose a campus of your own organization."
+        if not errors and self.overlapping().exists():
+            clash = self.overlapping().first()
+            errors["start_time"] = f"This overlaps with {clash}."
         if errors:
             raise ValidationError(errors)
+
+    def overlapping(self) -> models.QuerySet:
+        """The member's other classes on the same day that overlap this one.
+
+        Touching classes (one ends exactly when the next starts) do not overlap.
+        """
+        if not (self.profile_id and self.start_time and self.end_time and self.weekday is not None):
+            return ClassBlock.objects.none()
+        return (
+            ClassBlock.objects.filter(
+                profile_id=self.profile_id,
+                weekday=self.weekday,
+                start_time__lt=self.end_time,
+                end_time__gt=self.start_time,
+            )
+            .exclude(pk=self.pk)
+            .order_by("start_time")
+        )
