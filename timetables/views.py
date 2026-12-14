@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from accounts.permissions import profile_required
 from timetables.forms import ClassBlockForm
 from timetables.models import ClassBlock
+from timetables.services import commute_days
 
 
 def group_by_weekday(blocks) -> list[dict]:
@@ -27,7 +28,11 @@ def timetable(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "timetables/timetable.html",
-        {"days": group_by_weekday(blocks), "has_classes": bool(blocks)},
+        {
+            "days": group_by_weekday(blocks),
+            "has_classes": bool(blocks),
+            "commute": list(commute_days(blocks).values()),
+        },
     )
 
 
