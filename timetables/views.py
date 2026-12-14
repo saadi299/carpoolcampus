@@ -2,7 +2,7 @@
 
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import profile_required
 from timetables.forms import ClassBlockForm
@@ -39,3 +39,29 @@ def add_class(request: HttpRequest) -> HttpResponse:
         messages.success(request, f"Added {block.course_code} on {block.get_weekday_display()}.")
         return redirect("timetables:timetable")
     return render(request, "timetables/class_form.html", {"form": form, "title": "Add a class"})
+
+
+def _own_block(request: HttpRequest, pk: int) -> ClassBlock:
+    """A class of the logged-in member, or 404 for anyone else's."""
+    return get_object_or_404(ClassBlock, pk=pk, profile=request.member)
+
+
+@profile_required
+def edit_class(request: HttpRequest, pk: int) -> HttpResponse:
+    block = _own_block(request, pk)
+    form = ClassBlockForm(request.POST or None, instance=block, member=request.member)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, f"Updated {block.course_code}.")
+        return redirect("timetables:timetable")
+    return render(request, "timetables/class_form.html", {"form": form, "title": "Edit class"})
+
+
+@profile_required
+def delete_class(request: HttpRequest, pk: int) -> HttpResponse:
+    block = _own_block(request, pk)
+    if request.method == "POST":
+        block.delete()
+        messages.success(request, f"Deleted {block.course_code}.")
+        return redirect("timetables:timetable")
+    return render(request, "timetables/class_confirm_delete.html", {"block": block})
