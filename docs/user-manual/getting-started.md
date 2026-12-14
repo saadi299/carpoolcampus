@@ -46,4 +46,5 @@ are fictional.
 - [Email Domain Lookup](features/email_domain_lookup.md)
 - [Campus Management](features/campus_model.md)
 - [Seeded Canadian Universities](features/seed_canadian_universities.md)
+- [Supported organizations](features/supported_organizations.md)
 - [For organization admins](for-org-admins.md)
