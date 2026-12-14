@@ -6,6 +6,8 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.urls import reverse
 from django.utils.html import format_html
 
+from accounts.models import MemberProfile
+from organizations.models import Campus
 from organizations.services import organization_for_email
 
 INPUT = "mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
@@ -66,3 +68,23 @@ class EmailLoginForm(AuthenticationForm):
 
     def clean_username(self) -> str:
         return self.cleaned_data["username"].strip().lower()
+
+
+class ProfileForm(forms.ModelForm):
+    """Edit campus, role and home postal code. Campuses are limited to the own organization."""
+
+    class Meta:
+        model = MemberProfile
+        fields = ["campus", "role", "home_postal_code"]
+        labels = {"home_postal_code": "Home postal code"}
+        help_texts = {"home_postal_code": "Only the first three characters are shown to others."}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["campus"].queryset = Campus.objects.filter(
+            organization=self.instance.organization
+        ).order_by("name")
+        self.fields["campus"].required = True
+        self.fields["home_postal_code"].required = True
+        for field in self.fields.values():
+            field.widget.attrs.setdefault("class", INPUT)

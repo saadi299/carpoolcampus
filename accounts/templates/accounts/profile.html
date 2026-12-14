@@ -22,6 +22,8 @@
     <dt class="text-slate-500">Postal area</dt><dd class="col-span-2" data-testid="postal-area">{{ member.postal_area|default:"Not set" }}</dd>
   </dl>
   <p class="mt-6 text-xs text-slate-500">Other members only ever see the first three characters of your postal code.</p>
-  {% block profile_actions %}{% endblock %}
+  <div class="mt-6">
+    <a href="{% url 'accounts:profile_edit' %}" class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Edit profile</a>
+  </div>
 </div>
 {% endblock %}
