@@ -2,12 +2,15 @@
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login
+from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 
 from accounts.forms import SignUpForm
 from accounts.models import MemberProfile
+from accounts.verification import profile_for_token, send_verification_email
 
 
 def signup(request: HttpRequest) -> HttpResponse:
@@ -24,12 +27,40 @@ def signup(request: HttpRequest) -> HttpResponse:
                 password=form.cleaned_data["password1"],
                 first_name=form.cleaned_data["first_name"].strip(),
             )
-            MemberProfile.objects.create(
+            profile = MemberProfile.objects.create(
                 user=user,
                 organization=form.organization,
                 campus=form.organization.campuses.order_by("name").first(),
             )
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        messages.success(request, f"Welcome! You joined {form.organization.name}.")
+        send_verification_email(request, profile)
+        messages.success(
+            request,
+            f"Welcome! You joined {form.organization.name}. "
+            "Check your email to confirm your address.",
+        )
         return redirect("core:home")
     return render(request, "accounts/signup.html", {"form": form})
+
+
+def verify_email(request: HttpRequest, token: str) -> HttpResponse:
+    """Mark the member verified when the signed link is valid and not expired."""
+    profile = profile_for_token(token)
+    if profile is None:
+        messages.error(request, "This confirmation link is invalid or has expired.")
+        return redirect("core:home")
+    if not profile.is_verified:
+        profile.is_verified = True
+        profile.save(update_fields=["is_verified"])
+    messages.success(request, "Your email is confirmed. You can now see your matches.")
+    return redirect("core:home")
+
+
+@login_required
+@require_POST
+def resend_verification(request: HttpRequest) -> HttpResponse:
+    profile = MemberProfile.objects.filter(user=request.user).first()
+    if profile and not profile.is_verified:
+        send_verification_email(request, profile)
+        messages.success(request, f"We sent a new confirmation link to {request.user.email}.")
+    return redirect("core:home")
