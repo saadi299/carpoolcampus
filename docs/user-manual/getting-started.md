@@ -61,5 +61,6 @@ are fictional.
 - [Class blocks](features/class_blocks.md)
 - [My timetable](features/timetable_page.md)
 - [Add a class](features/add_class.md)
+- [Edit or delete a class](features/edit_delete_class.md)
 - [Member profiles](features/member_profile.md)
 - [For organization admins](for-org-admins.md)
