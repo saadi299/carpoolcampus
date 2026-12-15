@@ -7,6 +7,7 @@ your own university or organization.
 
 - Visit the home page and read how CarpoolCampus works.
 - Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
+- Browse, search, and filter supported organizations across Canadian provinces.
 - Sign up with your organization email.
 - Add your timetable and see your matches.
 - Ask a match to carpool, answer requests and see your carpools.
@@ -53,6 +54,7 @@ are fictional.
 - [Campus Management](features/campus_model.md)
 - [Seeded Canadian Universities](features/seed_canadian_universities.md)
 - [Supported organizations](features/supported_organizations.md)
+- [Search and filter organizations](features/organization_search_filter.md)
 - [Organization detail page](features/organization_detail.md)
 - [Sign up](features/signup.md)
 - [Log in and log out](features/login_logout.md)
