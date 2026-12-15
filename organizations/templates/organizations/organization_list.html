@@ -8,6 +8,53 @@
   <p class="mt-1 text-slate-600">Sign up with an email address from one of these organizations to join its private carpool network.</p>
 </header>
 
+<form method="get" action="{% url 'organizations:list' %}" class="mb-8 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+  <div class="grid gap-4 sm:grid-cols-[1fr_200px_auto]">
+    <div>
+      <label for="id_q" class="block text-sm font-medium text-slate-700">Search</label>
+      <input
+        type="search"
+        name="q"
+        id="id_q"
+        value="{{ query }}"
+        placeholder="Search by name or code…"
+        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+      >
+    </div>
+
+    <div>
+      <label for="id_province" class="block text-sm font-medium text-slate-700">Province / Territory</label>
+      <select
+        name="province"
+        id="id_province"
+        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+      >
+        <option value="">All provinces</option>
+        {% for code, label in provinces %}
+          <option value="{{ code }}" {% if selected_province == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex items-end gap-2">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      >
+        Filter
+      </button>
+      {% if query or selected_province %}
+        <a
+          href="{% url 'organizations:list' %}"
+          class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        >
+          Reset
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</form>
+
 {% if organizations %}
   <ul class="grid gap-4 sm:grid-cols-2">
     {% for org in organizations %}
@@ -25,6 +72,14 @@
     {% endfor %}
   </ul>
 {% else %}
-  <p class="text-slate-600">No organizations are available yet.</p>
+  <div class="rounded-lg border border-dashed border-slate-300 p-8 text-center">
+    <p class="text-slate-600">No organizations match your search.</p>
+    {% if query or selected_province %}
+      <p class="mt-2 text-sm text-slate-500">
+        Try adjusting your keywords or clearing the province filter.
+        <a href="{% url 'organizations:list' %}" class="text-emerald-700 hover:underline">View all organizations</a>.
+      </p>
+    {% endif %}
+  </div>
 {% endif %}
 {% endblock %}

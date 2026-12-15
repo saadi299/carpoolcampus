@@ -1,6 +1,6 @@
 """Public pages about the organizations that use CarpoolCampus."""
 
-from django.db.models import Count, Prefetch
+from django.db.models import Count, Prefetch, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
@@ -20,11 +20,28 @@ def active_organizations():
 
 
 def organization_list(request: HttpRequest) -> HttpResponse:
-    """List every active organization members can join."""
+    """List active organizations with optional text search and province filter."""
+    query = request.GET.get("q", "").strip()
+    province = request.GET.get("province", "").strip()
+
+    organizations = active_organizations()
+
+    if query:
+        organizations = organizations.filter(Q(name__icontains=query) | Q(code__icontains=query))
+
+    if province:
+        organizations = organizations.filter(province=province)
+
+    context = {
+        "organizations": organizations,
+        "query": query,
+        "selected_province": province,
+        "provinces": Organization._meta.get_field("province").choices,
+    }
     return render(
         request,
         "organizations/organization_list.html",
-        {"organizations": active_organizations()},
+        context,
     )
 
 
