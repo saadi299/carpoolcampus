@@ -6,8 +6,8 @@ from django.urls import reverse
 from organizations.models import Campus, EmailDomain, Organization
 
 
-def make_org(code, name, active=True, campuses=1):
-    org = Organization.objects.create(code=code, name=name, province="ON", is_active=active)
+def make_org(code, name, province="ON", active=True, campuses=1):
+    org = Organization.objects.create(code=code, name=name, province=province, is_active=active)
     EmailDomain.objects.create(organization=org, domain=f"{code}.ca")
     for i in range(campuses):
         Campus.objects.create(
@@ -63,6 +63,80 @@ def test_list_query_count_is_constant(client, django_assert_max_num_queries):
 def test_nav_links_to_organizations(client):
     html = client.get(reverse("core:home")).content.decode()
     assert f'href="{reverse("organizations:list")}"' in html
+
+
+@pytest.mark.django_db
+def test_search_by_name_case_insensitive(client):
+    make_org("uoft", "University of Toronto")
+    make_org("mcgill", "McGill University", province="QC")
+
+    response = client.get(reverse("organizations:list"), {"q": "toronto"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "University of Toronto" in html
+    assert "McGill University" not in html
+
+
+@pytest.mark.django_db
+def test_search_by_code_case_insensitive(client):
+    make_org("ubc", "The University of British Columbia", province="BC")
+    make_org("york", "York University", province="ON")
+
+    response = client.get(reverse("organizations:list"), {"q": "UBC"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "The University of British Columbia" in html
+    assert "York University" not in html
+
+
+@pytest.mark.django_db
+def test_filter_by_province(client):
+    make_org("uoft", "University of Toronto", province="ON")
+    make_org("mcgill", "McGill University", province="QC")
+    make_org("ubc", "The University of British Columbia", province="BC")
+
+    response = client.get(reverse("organizations:list"), {"province": "QC"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "McGill University" in html
+    assert "University of Toronto" not in html
+    assert "The University of British Columbia" not in html
+
+
+@pytest.mark.django_db
+def test_search_and_filter_combined(client):
+    make_org("ontario-tech", "Ontario Tech University", province="ON")
+    make_org("uottawa", "University of Ottawa", province="ON")
+    make_org("concordia", "Concordia University", province="QC")
+
+    response = client.get(reverse("organizations:list"), {"q": "tech", "province": "ON"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "Ontario Tech University" in html
+    assert "University of Ottawa" not in html
+    assert "Concordia University" not in html
+
+
+@pytest.mark.django_db
+def test_empty_results_shows_empty_message(client):
+    make_org("uoft", "University of Toronto", province="ON")
+
+    response = client.get(reverse("organizations:list"), {"q": "nonexistent"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "No organizations match" in html
+    assert "University of Toronto" not in html
+
+
+@pytest.mark.django_db
+def test_search_form_retains_submitted_values(client):
+    make_org("uoft", "University of Toronto", province="ON")
+
+    response = client.get(reverse("organizations:list"), {"q": "toronto", "province": "ON"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'value="toronto"' in html
+    assert '<option value="ON" selected>' in html
 
 
 @pytest.mark.django_db
