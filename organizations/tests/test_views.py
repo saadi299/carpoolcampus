@@ -6,8 +6,8 @@ from django.urls import reverse
 from organizations.models import Campus, EmailDomain, Organization
 
 
-def make_org(code, name, active=True, campuses=1):
-    org = Organization.objects.create(code=code, name=name, province="ON", is_active=active)
+def make_org(code, name, active=True, campuses=1, province="ON"):
+    org = Organization.objects.create(code=code, name=name, province=province, is_active=active)
     EmailDomain.objects.create(organization=org, domain=f"{code}.ca")
     for i in range(campuses):
         Campus.objects.create(
@@ -57,6 +57,81 @@ def test_list_query_count_is_constant(client, django_assert_max_num_queries):
         make_org(f"org{i}", f"Org {i}", campuses=2)
     with django_assert_max_num_queries(4):
         client.get(reverse("organizations:list"))
+
+
+@pytest.mark.django_db
+def test_list_search_by_name(client):
+    make_org("uoft", "University of Toronto")
+    make_org("ubc", "University of British Columbia", province="BC")
+
+    response = client.get(reverse("organizations:list"), {"q": "toronto"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "University of Toronto" in html
+    assert "University of British Columbia" not in html
+
+
+@pytest.mark.django_db
+def test_list_search_by_code(client):
+    make_org("uoft", "University of Toronto")
+    make_org("ubc", "University of British Columbia", province="BC")
+
+    response = client.get(reverse("organizations:list"), {"q": "ubc"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "University of British Columbia" in html
+    assert "University of Toronto" not in html
+
+
+@pytest.mark.django_db
+def test_list_filter_by_province(client):
+    make_org("uoft", "University of Toronto", province="ON")
+    make_org("ubc", "University of British Columbia", province="BC")
+    make_org("mcgill", "McGill University", province="QC")
+
+    response = client.get(reverse("organizations:list"), {"province": "BC"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "University of British Columbia" in html
+    assert "University of Toronto" not in html
+    assert "McGill University" not in html
+
+
+@pytest.mark.django_db
+def test_list_search_and_province_filter_combined(client):
+    make_org("uoft", "University of Toronto", province="ON")
+    make_org("ubc", "University of British Columbia", province="BC")
+    make_org("uvic", "University of Victoria", province="BC")
+
+    response = client.get(reverse("organizations:list"), {"q": "University", "province": "BC"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "University of British Columbia" in html
+    assert "University of Victoria" in html
+    assert "University of Toronto" not in html
+
+
+@pytest.mark.django_db
+def test_list_search_empty_results(client):
+    make_org("uoft", "University of Toronto")
+
+    response = client.get(reverse("organizations:list"), {"q": "nonexistent"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "No organizations match" in html
+    assert "University of Toronto" not in html
+
+
+@pytest.mark.django_db
+def test_list_preserves_form_values_and_has_clear_button(client):
+    make_org("uoft", "University of Toronto", province="ON")
+
+    response = client.get(reverse("organizations:list"), {"q": "toronto", "province": "ON"})
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'value="toronto"' in html
+    assert '<option value="ON" selected>' in html
+    assert "Clear" in html
 
 
 @pytest.mark.django_db
