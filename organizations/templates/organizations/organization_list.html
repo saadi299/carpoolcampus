@@ -8,6 +8,53 @@
   <p class="mt-1 text-slate-600">Sign up with an email address from one of these organizations to join its private carpool network.</p>
 </header>
 
+<section class="mb-6 rounded-lg border border-slate-200 bg-white p-4">
+  <form method="get" action="{% url 'organizations:list' %}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+    <div class="flex-1">
+      <label for="id_q" class="block text-sm font-medium text-slate-700">Search</label>
+      <input
+        type="search"
+        name="q"
+        id="id_q"
+        value="{{ query }}"
+        placeholder="Name or code (e.g. Toronto, uoft)"
+        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+      />
+    </div>
+
+    <div class="sm:w-56">
+      <label for="id_province" class="block text-sm font-medium text-slate-700">Province</label>
+      <select
+        name="province"
+        id="id_province"
+        class="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+      >
+        <option value="">All provinces</option>
+        {% for code, label in provinces %}
+          <option value="{{ code }}"{% if code == selected_province %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+      >
+        Filter
+      </button>
+      {% if query or selected_province %}
+        <a
+          href="{% url 'organizations:list' %}"
+          class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        >
+          Clear
+        </a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
 {% if organizations %}
   <ul class="grid gap-4 sm:grid-cols-2">
     {% for org in organizations %}
@@ -25,6 +72,10 @@
     {% endfor %}
   </ul>
 {% else %}
-  <p class="text-slate-600">No organizations are available yet.</p>
+  {% if query or selected_province %}
+    <p class="text-slate-600">No organizations match your search.</p>
+  {% else %}
+    <p class="text-slate-600">No organizations match</p>
+  {% endif %}
 {% endif %}
 {% endblock %}
