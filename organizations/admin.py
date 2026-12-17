@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from organizations.models import Campus, EmailDomain, Organization
+from organizations.models import Campus, EmailDomain, Organization, OrganizationRequest
 
 
 class EmailDomainInline(admin.TabularInline):
@@ -46,3 +46,19 @@ class CampusAdmin(admin.ModelAdmin):
     list_filter = ("organization", "organization__province")
     search_fields = ("name", "address", "postal_code", "organization__name", "organization__code")
     select_related = ("organization",)
+
+
+@admin.register(OrganizationRequest)
+class OrganizationRequestAdmin(admin.ModelAdmin):
+    """Admin configuration for reviewing new organization requests."""
+
+    list_display = (
+        "organization_name",
+        "email_domain",
+        "contact_email",
+        "status",
+        "created_at",
+    )
+    list_filter = ("status", "created_at")
+    search_fields = ("organization_name", "email_domain", "contact_email", "message")
+    readonly_fields = ("created_at",)

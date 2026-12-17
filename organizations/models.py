@@ -181,3 +181,63 @@ class Campus(models.Model):
             validate_canadian_postal_code(self.postal_code)
             self.postal_code = normalize_canadian_postal_code(self.postal_code)
         super().clean()
+
+
+class OrganizationRequest(models.Model):
+    """A user request to add a new organization to CarpoolCampus."""
+
+    STATUS_NEW = "new"
+    STATUS_APPROVED = "approved"
+    STATUS_REJECTED = "rejected"
+
+    STATUS_CHOICES = [
+        (STATUS_NEW, "New"),
+        (STATUS_APPROVED, "Approved"),
+        (STATUS_REJECTED, "Rejected"),
+    ]
+
+    organization_name = models.CharField(
+        max_length=200,
+        help_text="Name of the requested organization or institution.",
+    )
+    email_domain = models.CharField(
+        max_length=253,
+        validators=[validate_domain],
+        help_text="Primary email domain (e.g. university.ca).",
+    )
+    contact_email = models.EmailField(
+        help_text="Contact email of the person making the request.",
+    )
+    message = models.TextField(
+        blank=True,
+        help_text="Additional details or context about the organization request.",
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default=STATUS_NEW,
+        help_text="Current review status of the request.",
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        help_text="Timestamp when the request was submitted.",
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Organization Request"
+        verbose_name_plural = "Organization Requests"
+
+    def __str__(self) -> str:
+        return f"{self.organization_name} ({self.status})"
+
+    def save(self, *args, **kwargs) -> None:
+        if self.email_domain:
+            self.email_domain = self.email_domain.strip().lower()
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        if self.email_domain:
+            self.email_domain = self.email_domain.strip().lower()
+            validate_domain(self.email_domain)
+        super().clean()

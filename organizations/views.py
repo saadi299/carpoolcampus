@@ -1,9 +1,11 @@
 """Public pages about the organizations that use CarpoolCampus."""
 
+from django.contrib import messages
 from django.db.models import Count, Prefetch, Q
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from organizations.forms import OrganizationRequestForm
 from organizations.models import Campus, EmailDomain, Organization
 
 
@@ -57,4 +59,26 @@ def organization_detail(request: HttpRequest, code: str) -> HttpResponse:
         request,
         "organizations/organization_detail.html",
         {"organization": organization},
+    )
+
+
+def organization_request(request: HttpRequest) -> HttpResponse:
+    """Public form allowing visitors to request adding a new organization."""
+    if request.method == "POST":
+        form = OrganizationRequestForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Thank you! Your request to add an organization has been submitted. "
+                "We will review it and follow up via email.",
+            )
+            return redirect("organizations:list")
+    else:
+        form = OrganizationRequestForm()
+
+    return render(
+        request,
+        "organizations/organization_request.html",
+        {"form": form},
     )
