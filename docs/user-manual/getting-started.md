@@ -55,6 +55,7 @@ are fictional.
 - [Supported organizations](features/supported_organizations.md)
 - [Search and filter organizations](features/organization_search_and_filter.md)
 - [Organization detail page](features/organization_detail.md)
+- [Request a new organization](features/request_organization.md)
 - [Sign up](features/signup.md)
 - [Log in and log out](features/login_logout.md)
 - [Confirm your email](features/email_verification.md)
