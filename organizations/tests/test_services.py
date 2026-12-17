@@ -58,6 +58,34 @@ class TestOrganizationForEmail:
         result = organization_for_email("hacker@evil-utoronto.ca")
         assert result is None
 
+    def test_subdomain_exact_matching(self):
+        org = Organization.objects.create(
+            code="utoronto", name="University of Toronto", province="ON"
+        )
+        EmailDomain.objects.create(organization=org, domain="mail.utoronto.ca")
+
+        # Specific subdomain match
+        assert organization_for_email("student@mail.utoronto.ca") == org
+        # Base domain should not match if only the subdomain is registered
+        assert organization_for_email("student@utoronto.ca") is None
+
+    def test_multiple_domains_for_same_organization(self):
+        org = Organization.objects.create(
+            code="uottawa", name="University of Ottawa", province="ON"
+        )
+        EmailDomain.objects.create(organization=org, domain="uottawa.ca")
+        EmailDomain.objects.create(organization=org, domain="alumni.uottawa.ca")
+
+        assert organization_for_email("staff@uottawa.ca") == org
+        assert organization_for_email("grad@alumni.uottawa.ca") == org
+
+    def test_domain_with_mixed_casing_in_database(self):
+        org = Organization.objects.create(code="dal", name="Dalhousie University", province="NS")
+        EmailDomain.objects.create(organization=org, domain="dal.ca")
+
+        assert organization_for_email("student@DAL.CA") == org
+        assert organization_for_email("student@Dal.Ca") == org
+
     def test_invalid_emails(self):
         assert organization_for_email("") is None
         assert organization_for_email("   ") is None
