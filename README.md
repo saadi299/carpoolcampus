@@ -1,14 +1,34 @@
-# CarpoolCampus
+# Commutiny
 
-Carpool matching for Canadian universities and organizations.
+**AI-matched rides that turn commuters into community.**
 
-Students and staff join with their organization email, add their class timetable
-and home postal code, and get matched with people at the same organization who
-live nearby and share similar schedules. When a timetable changes, matches are
-recalculated automatically.
+Commutiny is a carpool and networking platform for Canadian universities and
+organizations. Students, faculty and staff join with their organization email,
+add their class timetable or work schedule and home postal code, and get matched
+with people at the same organization who live nearby and travel at the same
+times. When a timetable changes, matches are recalculated automatically.
+
+Every shared ride is also a chance to meet someone new. Commutiny matches people
+by shared programs, departments and interests as well as by route, so a daily
+commute can turn into a study partner, a mentor or a new friend. AI features
+learn from ride history and feedback to suggest the best matches, book rides
+from a plain-language chat message, and warn riders early when a ride may fall
+through.
 
 Built for any organization: Ontario Tech, University of Toronto, Waterloo, York,
 McGill, UBC and more. Each organization's data stays private to its members.
+
+## Where the name comes from
+
+**Commutiny** = **commute** + **community**.
+
+A *commute* is the trip people make every day to campus or work. A *community*
+is a group of people who know and help each other. Commutiny is the community
+that forms on the commute: people who ride together, get to know each other and
+build their network along the way.
+
+The project was first called CarpoolCampus. The code, URLs and repository name
+still use that name until the rename is finished (see ROADMAP item 9.1).
 
 ## Status
 
