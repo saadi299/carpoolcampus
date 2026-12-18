@@ -1,30 +1,40 @@
 # Requesting a New Organization
 
-If your university, college, or institute is not yet listed on CarpoolCampus, you can submit a request to add it. Once reviewed by our team, members with email addresses from your institution's domain will be able to sign up and match for carpools.
+If your university, college, or institute is not yet listed on CarpoolCampus, you can submit a request to add it. Once reviewed by our administrative team, members with email addresses matching your institution's domain will be able to register and form carpools.
 
 ## How to Request Your Organization
 
-Follow these steps to submit a request:
+Follow these steps to submit an organization request:
 
-1. **Navigate to the Organizations List**
-   - Click **Organizations** in the main navigation bar or go to `/organizations/`.
+1. **Navigate to the Organizations Directory**
+   - Click **Organizations** in the main header navigation or visit `/organizations/`.
 2. **Click "Request an Organization"**
-   - At the top of the organization listing page, click the **Request a New Organization** link/button. Alternatively, navigate directly to `/organizations/request/`.
+   - Click the **Request a New Organization** button near the top of the list or in the footer callout (or visit `/organizations/request/` directly).
 3. **Fill Out the Request Form**
    - **Institution or Organization Name**: Enter the full official name (e.g., *University of Guelph*).
    - **Primary Email Domain**: Enter your institution's email domain used by students and staff (e.g., `uoguelph.ca`).
-   - **Your Contact Email**: Provide a valid email address where we can reach you regarding the request status.
-   - **Additional Details (Optional)**: Add any relevant notes about campus locations, transport needs, or student body size.
-4. **Submit the Form**
+   - **Your Contact Email**: Provide a valid email address where we can contact you regarding the status of your request.
+   - **Additional Details (Optional)**: Provide additional context such as campus locations or estimated carpool demand.
+4. **Submit the Request**
    - Click **Submit Request**.
-   - Upon successful submission, you will see a confirmation message and be redirected back to the organization directory.
+   - Upon successful submission, a green confirmation message will appear and you will be redirected back to the organization directory.
 
 ## What Happens Next?
 
-- Our admin team reviews new requests for domain validity and institution authenticity.
-- You will be notified via your contact email once the request status is updated (Approved or Rejected).
-- Once approved, your organization will appear in the directory and new members can sign up using their institutional email addresses.
+- Platform administrators review all submitted organization requests in the Django Admin portal (`/admin/organizations/organizationrequest/`).
+- Requests are reviewed for domain syntax, school authenticity, and existing coverage.
+- Administrators mark requests as **Approved** or **Rejected**.
+- Upon approval, the organization and its primary email domain are provisioned in CarpoolCampus so students can sign up.
 
-## Trying it Out (Demo)
+## Trying It Out (Demo)
 
-You do not need to be logged in to request a new organization. Anyone can visit `/organizations/request/` and submit a request.
+You do not need to be logged in to submit an organization request.
+
+1. Open your browser and go to `http://127.0.0.1:8000/organizations/request/`.
+2. Fill in sample details:
+   - Name: `Conestoga College`
+   - Primary Email Domain: `conestogac.on.ca`
+   - Contact Email: `student@conestogac.on.ca`
+   - Message: `We have a large commuter student body in Kitchener-Waterloo.`
+3. Click **Submit Request** to see the success banner on the organization listing page.
+4. Log in as an administrator (`admin@example.com` / `password`) and visit `/admin/organizations/organizationrequest/` to view and filter requests by status (*New*, *Approved*, *Rejected*).
