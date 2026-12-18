@@ -19,7 +19,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from accounts.demo import seed_demo_members
 from matching.demo import seed_demo_home_locations
-from organizations.models import Campus, EmailDomain, Organization
+from organizations.models import Campus, EmailDomain, Organization, OrganizationRequest
 from timetables.demo import seed_demo_timetables
 
 DEMO_ADMIN_USERNAME = "admin"
@@ -109,6 +109,46 @@ def seed_canadian_universities(stdout) -> None:
             stdout.write(f"    campus {campus.name} ({c_status})")
 
 
+def seed_organization_requests(stdout) -> None:
+    """Create demo organization requests in various statuses for manual testing."""
+    requests_data = [
+        {
+            "organization_name": "University of Guelph",
+            "email_domain": "uoguelph.ca",
+            "contact_email": "student@uoguelph.ca",
+            "message": "We have a large commuter student population looking for carpool options.",
+            "status": OrganizationRequest.STATUS_NEW,
+        },
+        {
+            "organization_name": "Conestoga College",
+            "email_domain": "conestogac.on.ca",
+            "contact_email": "transport@conestogac.on.ca",
+            "message": "Requesting integration for Kitchener and Waterloo campuses.",
+            "status": OrganizationRequest.STATUS_NEW,
+        },
+        {
+            "organization_name": "McMaster University",
+            "email_domain": "mcmaster.ca",
+            "contact_email": "admin@mcmaster.ca",
+            "message": "Approved institution request.",
+            "status": OrganizationRequest.STATUS_APPROVED,
+        },
+    ]
+
+    for req_info in requests_data:
+        req, created = OrganizationRequest.objects.get_or_create(
+            organization_name=req_info["organization_name"],
+            email_domain=req_info["email_domain"],
+            defaults={
+                "contact_email": req_info["contact_email"],
+                "message": req_info["message"],
+                "status": req_info["status"],
+            },
+        )
+        status_label = "created" if created else "already exists"
+        stdout.write(f"  organization request for {req.organization_name} ({status_label})")
+
+
 # Ordered list of (label, function). Later features append their own steps.
 SEED_STEPS = [
     ("Demo admin account", seed_admin),
@@ -116,6 +156,7 @@ SEED_STEPS = [
     ("Fictional demo members", seed_demo_members),
     ("Demo timetables", seed_demo_timetables),
     ("Demo home locations", seed_demo_home_locations),
+    ("Demo organization requests", seed_organization_requests),
 ]
 
 

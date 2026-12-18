@@ -11,7 +11,7 @@ class EmailDomainInline(admin.TabularInline):
 
 
 class CampusInline(admin.StackedInline):
-    """Inline administration for campuses associated with an organization."""
+    """Inline administration for me Campuses associated with an organization."""
 
     model = Campus
     extra = 1
