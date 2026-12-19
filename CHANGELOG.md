@@ -4,6 +4,7 @@ All notable changes to this project. Newest first.
 
 ## 2026-12
 
+- 2026-12-18 · feat(accounts): add password reset by email (ROADMAP 3.7)
 - 2026-12-18 · docs: rename project to Commutiny in README and add Phase 9 AI and networking to the roadmap
 - 2026-12-17 · test(organizations): add tests for organization email lookup
 - 2026-12-17 · feat(organizations): allow users to request a new organization (ROADMAP 2.8)

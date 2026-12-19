@@ -58,6 +58,7 @@ are fictional.
 - [Request a new organization](features/request_organization.md)
 - [Sign up](features/signup.md)
 - [Log in and log out](features/login_logout.md)
+- [Reset your password](features/password_reset.md)
 - [Confirm your email](features/email_verification.md)
 - [Your profile](features/profile_page.md)
 - [Edit your profile](features/profile_edit.md)
