@@ -19,7 +19,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from accounts.demo import seed_demo_members
 from matching.demo import seed_demo_home_locations
-from organizations.models import Campus, EmailDomain, Organization
+from organizations.models import Campus, EmailDomain, Organization, OrganizationRequest
 from timetables.demo import seed_demo_timetables
 
 DEMO_ADMIN_USERNAME = "admin"
@@ -109,10 +109,46 @@ def seed_canadian_universities(stdout) -> None:
             stdout.write(f"    campus {campus.name} ({c_status})")
 
 
+def seed_organization_requests(stdout) -> None:
+    """Create sample organization requests for testing moderation in the Django admin."""
+    sample_requests = [
+        {
+            "organization_name": "Trent University",
+            "email_domain": "trentu.ca",
+            "contact_email": "student-life@trentu.ca",
+            "message": "We have students commuting daily between Peterborough and Oshawa campuses.",
+            "status": OrganizationRequest.STATUS_NEW,
+        },
+        {
+            "organization_name": "Brock University",
+            "email_domain": "brocku.ca",
+            "contact_email": "transit@brocku.ca",
+            "message": "Students in Niagara region looking for ride-sharing options.",
+            "status": OrganizationRequest.STATUS_APPROVED,
+        },
+        {
+            "organization_name": "Example Spam Institution",
+            "email_domain": "spamexample.com",
+            "contact_email": "bot@spamexample.com",
+            "message": "Automated solicitation message.",
+            "status": OrganizationRequest.STATUS_REJECTED,
+        },
+    ]
+
+    for req_data in sample_requests:
+        req, created = OrganizationRequest.objects.get_or_create(
+            email_domain=req_data["email_domain"],
+            defaults=req_data,
+        )
+        status_label = "created" if created else "already exists"
+        stdout.write(f"  organization request {req.organization_name} ({status_label})")
+
+
 # Ordered list of (label, function). Later features append their own steps.
 SEED_STEPS = [
     ("Demo admin account", seed_admin),
     ("Canadian universities, domains, and campuses", seed_canadian_universities),
+    ("Demo organization requests", seed_organization_requests),
     ("Fictional demo members", seed_demo_members),
     ("Demo timetables", seed_demo_timetables),
     ("Demo home locations", seed_demo_home_locations),
