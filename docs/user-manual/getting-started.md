@@ -7,6 +7,7 @@ your own university or organization.
 
 - Visit the home page and read how CarpoolCampus works.
 - Visit the About page to learn who CarpoolCampus is for, how matching works, and how your privacy is protected.
+- Browse supported institutions or submit a request to add your university or workplace.
 - Sign up with your organization email.
 - Add your timetable and see your matches.
 - Ask a match to carpool, answer requests and see your carpools.

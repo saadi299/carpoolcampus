@@ -234,10 +234,14 @@ class OrganizationRequest(models.Model):
     def save(self, *args, **kwargs) -> None:
         if self.email_domain:
             self.email_domain = self.email_domain.strip().lower()
+        if self.contact_email:
+            self.contact_email = self.contact_email.strip().lower()
         super().save(*args, **kwargs)
 
     def clean(self) -> None:
         if self.email_domain:
             self.email_domain = self.email_domain.strip().lower()
             validate_domain(self.email_domain)
+        if self.contact_email:
+            self.contact_email = self.contact_email.strip().lower()
         super().clean()

@@ -17,5 +17,21 @@ this page.
 | carpools | Carpool | A driver's carpool to one campus | 6.5 |
 | carpools | CarpoolMember | A rider in a carpool | 6.5 |
 
+## Detailed Models
+
+### `organizations.OrganizationRequest`
+
+Stores requests submitted by students or staff wishing to have their educational institution or workplace onboarded onto CarpoolCampus.
+
+- **`organization_name`** (`CharField(max_length=200)`): Full name of the requested institution.
+- **`email_domain`** (`CharField(max_length=253)`): Primary domain used for member email addresses (e.g. `uoguelph.ca`), validated with `validate_domain` and normalized to lower-case.
+- **`contact_email`** (`EmailField`): Email address of the submitter for follow-up notifications.
+- **`message`** (`TextField`, blank): Context, notes, or campus details provided by the requester.
+- **`status`** (`CharField(max_length=20, choices=STATUS_CHOICES, default="new")`):
+  - `new`: Awaiting review by platform administrators.
+  - `approved`: Request accepted; organization record has been created.
+  - `rejected`: Request rejected or institution not eligible.
+- **`created_at`** (`DateTimeField(auto_now_add=True)`): Timestamp when the request was submitted.
+
 Planned models are described in [organizations.md](organizations.md) and in the
 roadmap.

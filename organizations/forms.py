@@ -63,3 +63,8 @@ class OrganizationRequestForm(forms.ModelForm):
         domain = self.cleaned_data.get("email_domain", "").strip().lower()
         validate_domain(domain)
         return domain
+
+    def clean_contact_email(self) -> str:
+        """Normalize the contact email address."""
+        email = self.cleaned_data.get("contact_email", "").strip().lower()
+        return email
